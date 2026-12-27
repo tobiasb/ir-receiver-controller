@@ -14,14 +14,12 @@ I use [Home Assistant](https://www.home-assistant.io/) and a REST API can be int
 
 ```
 rest_command:
-  toggle_yamaha_receiver:
-    url: 'http://raspberrypi-hosting-the-api.local:5000/rax30/power'
+  yamaha_receiver_power_on:
+    url: 'http://raspberrypi-hosting-the-api.local:5000/rax30/power/on'
     method: 'post'
-
-script:
-  toggle_yamaha_receiver:
-    sequence:
-      - service: rest_command.toggle_yamaha_receiver
+  yamaha_receiver_power_off:
+    url: 'http://raspberrypi-hosting-the-api.local:5000/rax30/power/off'
+    method: 'post'
 ```
 
 ![Raspberry Pi, Yamaha receiver, IR remote control contraption](images/1.jpg)
@@ -52,4 +50,6 @@ gunicorn -w 2 -b 0.0.0.0:5000 rax30_controller:app
 
 ## Turn on receiver
 
-`curl -X POST http://localhost:5000/rax30/power`
+`curl -X POST http://localhost:5000/rax30/power/on` (`/power/off` for standby, `/power` toggles like the remote).
+
+Prefer `on`/`off`: the receiver remembers its power state across a power cut, so a toggle sent after restoring power can turn it off.
