@@ -14,14 +14,12 @@ I use [Home Assistant](https://www.home-assistant.io/) and a REST API can be int
 
 ```
 rest_command:
-  toggle_yamaha_receiver:
-    url: 'http://raspberrypi-hosting-the-api.local:5000/rax30/power'
+  yamaha_receiver_power_on:
+    url: 'http://raspberrypi-hosting-the-api.local:5000/rax30/power/on'
     method: 'post'
-
-script:
-  toggle_yamaha_receiver:
-    sequence:
-      - service: rest_command.toggle_yamaha_receiver
+  yamaha_receiver_power_off:
+    url: 'http://raspberrypi-hosting-the-api.local:5000/rax30/power/off'
+    method: 'post'
 ```
 
 ![Raspberry Pi, Yamaha receiver, IR remote control contraption](images/1.jpg)
