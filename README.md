@@ -52,4 +52,6 @@ gunicorn -w 2 -b 0.0.0.0:5000 rax30_controller:app
 
 ## Turn on receiver
 
-`curl -X POST http://localhost:5000/rax30/power`
+`curl -X POST http://localhost:5000/rax30/power/on` (`/power/off` for standby, `/power` toggles like the remote).
+
+Prefer `on`/`off`: the receiver remembers its power state across a power cut, so a toggle sent after restoring power can turn it off.

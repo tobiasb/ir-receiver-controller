@@ -1,6 +1,7 @@
 #!/bin/bash
 
 cp rax30_lircd.conf /etc/lirc/lircd.conf.d/rax30.lircd.conf
+systemctl restart lircd
 
 SERVICE_NAME="IRReceiverController"
 
